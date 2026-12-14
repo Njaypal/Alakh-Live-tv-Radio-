@@ -1,0 +1,43 @@
+#EXTM3U
+
+#EXTINF:-1,AIR Bhuj
+http://117.254.199.9:8081/source
+
+#EXTINF:-1,જૂનાગઢ જીનવાણી 
+https://stream.dbhatt.org/radio/8020/junagadh_janvani.mp3
+
+#EXTINF:-1,રાજકોટ
+https://d1cvqgmbcpg5yn.cloudfront.net/a70ba921067c93ce/a70ba921067c93ce.m3u8
+
+#EXTINF:-1,AIR Delhi FM Gold
+https://airhlspush.pc.cdn.bitgravity.com/httppush/hlspbaudio005/hlspbaudio005_Auto.m3u8
+
+#EXTINF:-1,AIR Vividh Bharathi
+http://air.pc.cdn.bitgravity.com/air/live/pbaudio001/playlist.m3u8
+
+#EXTINF:-1,Bollywood 
+http://cast2.asurahosting.com:8569/stream
+
+#EXTINF:-1,Bollywood 2000's Radio
+https://2.mystreaming.net:443/uber/bollywood2000s/icecast.audio
+
+#EXTINF:-1,Goldy Sarvaani
+https://stream-144.zeno.fm/c5bt9h37bm8uv?zs=ZVss0s2LRgma-Hxhalnvlg
+
+#EXTINF:-1,Kishore Kumar Hits
+https://stream-151.zeno.fm/0ghtfp8ztm0uv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiIwZ2h0ZnA4enRtMHV2IiwiaG9zdCI6InN0cmVhbS0xNTEuemVuby5mbSIsInJ0dGwiOjUsImp0aSI6ImxhaFd1VDNCUXQtVndOMC1DQUFTZEEiLCJpYXQiOjE3MzM4NzEwMzYsImV4cCI6MTczMzg3MTA5Nn0.K_cTwC9mG_5aYN7UOk1_eQ6gSiTS_W6jTeOEPmBDfxg
+
+#EXTINF:-1,LOCA FM Trance
+http://s3.we4stream.com:8045/liv?2
+
+#EXTINF:-1,Mohammed Rafi
+https://stream-172.zeno.fm/6yqvumgfxtzuv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiI2eXF2dW1nZnh0enV2IiwiaG9zdCI6InN0cmVhbS0xNzIuemVuby5mbSIsInJ0dGwiOjUsImp0aSI6Ijl4TFQxbC13VDZTcDlDdnlBamNRUUEiLCJpYXQiOjE3MzM4NjUxMjAsImV4cCI6MTczMzg2NTE4MH0.6pssWO8-dv0gSlAuGMF3t7FEv7bLkC4UI_fvO2quSqY
+
+#EXTINF:-1,Palanpur 90.4
+https://d1kddbxhain4yt.cloudfront.net/bkdmradio.m3u8
+
+#EXTINF:-1,Radio Mirchi Hindi
+https://eu8.fastcast4u.com/proxy/clyedupq/stream
+
+#EXTINF:-1,Rangilo Gujarat
+https://radio.garden/api/ara/content/listen/YGKZ3I7w/channel.mp3?1787846671250
