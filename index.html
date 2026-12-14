@@ -1,0 +1,1389 @@
+<!doctype html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d1117">
+<title>અલખ સમાચાર — લાઇવ ટીવી અને રેડિયો</title>
+<style>
+:root{
+  --bg:#0d1117;--card:#151b23;--card2:#1b232d;--line:#27313d;
+  --txt:#e9eef5;--mut:#c3d0de;--acc:#ff9f1c;--acc2:#f0730b;
+  --guj:#ff9f1c;--hin:#ff6b9d;--rad:#25d366;--bad:#ff5252;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);line-height:1.45;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Gujarati","Noto Sans",sans-serif;
+  -webkit-text-size-adjust:100%}
+#app{max-width:520px;margin:0 auto;padding:12px 12px calc(16px + env(safe-area-inset-bottom))}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit;font-size:inherit}
+.sc{display:none}
+.sc.on{display:block}
+/* header */
+.hd{display:flex;align-items:center;gap:10px;padding:2px 2px 12px}
+.mark{width:46px;height:46px;flex:0 0 46px;border-radius:13px;overflow:hidden;display:grid;place-items:center;
+  background:#fff;box-shadow:0 4px 14px rgba(255,159,28,.22)}
+.mark img{width:100%;height:100%;object-fit:cover;display:block}
+.hd h1{font-size:19px;font-weight:800;letter-spacing:.2px}
+.hd p{font-size:12px;color:var(--mut);margin-top:1px}
+/* social */
+.social{display:flex;justify-content:center;gap:16px;margin-top:24px}
+.soc{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+  background:var(--card2);border:1px solid var(--line);color:var(--mut);transition:transform .12s}
+.soc:active{transform:scale(.93)}
+.soc svg{width:20px;height:20px;fill:currentColor;stroke:none}
+.soc.mail svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.soc.fb{color:#8ab4f8}
+.soc.tg{color:#7cc7f2}
+.soc.mail{color:#ffb35c}
+/* શોધ */
+.srch{display:flex;align-items:center;gap:9px;width:100%;height:46px;padding:0 10px 0 13px;
+  border-radius:13px;background:var(--card);border:1px solid var(--line);
+  transition:border-color .15s,background .15s}
+.srch:focus-within{border-color:var(--acc);background:var(--card2)}
+.srch .mg{width:17px;height:17px;flex:0 0 17px;fill:none;stroke:#7d8b9a;stroke-width:2;stroke-linecap:round}
+.srch:focus-within .mg{stroke:var(--acc)}
+.srch input{flex:1 1 auto;min-width:0;height:100%;padding:0;border:0;background:none;color:var(--txt);
+  font-size:14px;font-family:inherit;-webkit-appearance:none;appearance:none}
+.srch input:focus{outline:none}
+.srch input::placeholder{color:#5c6874}
+.srch input::-webkit-search-cancel-button,.srch input::-webkit-search-decoration{-webkit-appearance:none;display:none}
+.srch .clr{display:none;place-items:center;width:22px;height:22px;flex:0 0 22px;border-radius:50%;
+  background:rgba(255,255,255,.1);color:var(--mut);font-size:11px;font-weight:700;line-height:1}
+.srch .clr.on{display:grid}
+.srch .clr:active{background:rgba(255,255,255,.2)}
+.sres{margin-top:16px}
+.sres[hidden]{display:none}
+.sres .shd{padding:0 3px 8px;font-size:11px;font-weight:800;letter-spacing:.6px;color:#7d8b9a;text-transform:uppercase}
+.sres .none{padding:26px 12px;text-align:center}
+.sres .none .t1{font-size:13.5px;font-weight:700;color:var(--txt);line-height:1.5}
+.sres .none .t2{font-size:11.5px;color:var(--mut);margin-top:6px;line-height:1.5}
+/* tiles */
+.tiles{display:grid;gap:11px;margin-top:16px}
+.tiles[hidden]{display:none}
+.tile{display:flex;align-items:center;gap:14px;width:100%;padding:18px 16px;border-radius:16px;
+  background:var(--card);border:1px solid var(--line);text-align:left;
+  transition:transform .12s,border-color .12s,background .12s}
+.tile:active{transform:scale(.985);background:var(--card2)}
+.tile .ico{width:46px;height:46px;flex:0 0 46px;border-radius:13px;display:grid;place-items:center}
+.tile .ico svg{width:24px;height:24px;stroke-width:1.9;fill:none;stroke:currentColor}
+.tile .tt{flex:1 1 auto;min-width:0;display:block}
+.tile .nm{display:block;font-size:18px;font-weight:800;letter-spacing:.2px}
+.tile .sub{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+.tile .arw{flex:0 0 auto;font-size:20px;color:#5c6874;font-weight:700}
+.tile.hin{border-color:rgba(255,107,157,.35)}
+.tile.hin .ico{background:rgba(255,107,157,.14);color:var(--hin);border:1px solid rgba(255,107,157,.32)}
+.tile.guj{border-color:rgba(255,159,28,.35)}
+.tile.guj .ico{background:rgba(255,159,28,.14);color:var(--acc);border:1px solid rgba(255,159,28,.32)}
+.tile.rad{border-color:rgba(37,211,102,.32)}
+.tile.rad .ico{background:rgba(37,211,102,.14);color:var(--rad);border:1px solid rgba(37,211,102,.3)}
+.tile.fav{border-color:rgba(167,139,250,.35)}
+.tile.fav .ico{background:rgba(167,139,250,.14);color:#a78bfa;border:1px solid rgba(167,139,250,.32)}
+.tile.add{border-color:rgba(125,211,252,.32)}
+.tile.add .ico{background:rgba(125,211,252,.13);color:#7dd3fc;border:1px solid rgba(125,211,252,.3)}
+.note{font-size:11.5px;color:#ffc86b;background:rgba(255,159,28,.09);border:1px solid rgba(255,159,28,.26);
+  border-radius:10px;padding:8px 10px;margin-top:14px}
+.note[hidden]{display:none}
+.ft{text-align:center;font-size:11px;color:#93a2b3;margin-top:16px}
+/* bar */
+.bar{display:flex;align-items:center;gap:10px;padding:2px 0 10px;position:sticky;top:0;z-index:6;
+  background:linear-gradient(var(--bg) 78%,rgba(13,17,23,0))}
+.bk{width:38px;height:38px;flex:0 0 38px;border-radius:11px;background:var(--card);border:1px solid var(--line);
+  display:grid;place-items:center;font-size:19px;font-weight:700;color:var(--txt)}
+.bk:active{background:var(--card2)}
+.bar .tt{flex:1 1 auto;min-width:0}
+.bar .nm{font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .sub{font-size:11px;color:var(--mut)}
+/* grid */
+.gsec{padding:9px 3px 6px;font-size:11px;font-weight:800;letter-spacing:.6px;color:#7d8b9a;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ch{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;min-width:0;padding:10px 6px 8px;
+  border-radius:13px;background:var(--card);border:1px solid var(--line);text-align:center;
+  transition:background .12s,border-color .12s}
+.ch:active{background:var(--card2)}
+.ch.on{border-color:var(--acc);background:rgba(255,159,28,.1)}
+.ch .lg{position:relative;width:46px;height:46px;border-radius:11px;overflow:hidden;display:grid;place-items:center;
+  background:#0b0f14;border:1px solid #222b35}
+.ch .lg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.ch .lg span{font-size:17px;font-weight:800;color:var(--acc)}
+.ch .nm{font-size:11px;font-weight:600;line-height:1.22;width:100%;max-height:2.44em;overflow:hidden;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
+.ch .tag{font-size:9px;font-weight:700;color:#8b98a7;border:1px solid #2a3440;border-radius:6px;padding:0 4px;line-height:1.5}
+.ch .no{position:absolute;top:5px;left:6px;min-width:17px;height:15px;padding:0 4px;border-radius:6px;
+  font-size:9.5px;font-weight:800;line-height:15px;color:#8b98a7;background:rgba(255,255,255,.07);text-align:center}
+.ch.dead{opacity:.5}
+.ch.dead .tag{color:#ff9a9a;border-color:rgba(255,82,82,.4)}
+.ch.fail .tag{color:#ffb3b3;border-color:rgba(255,82,82,.5);background:rgba(255,82,82,.1)}
+.ch.on .tag{color:#ffd9a3;border-color:rgba(255,159,28,.5)}
+.ch .tag.cat{color:#8b98a7;border-color:#2a3440}
+.empty{padding:30px 10px;text-align:center;font-size:13px;color:var(--mut)}
+/* player */
+.stage{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;
+  display:grid;place-items:center;border:1px solid var(--line)}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.stage video[hidden]{display:none}
+.stage audio{display:none}
+.art{display:none;flex-direction:column;align-items:center;gap:9px;padding:10px;text-align:center}
+.art.on{display:flex}
+.art .pic{width:76px;height:76px;border-radius:16px;display:grid;place-items:center;overflow:hidden;
+  background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.3)}
+.art .pic img{width:100%;height:100%;object-fit:contain;background:#fff}
+.art .pic span{font-size:29px;color:var(--rad)}
+.art .nm{font-size:13.5px;font-weight:700}
+.art .bars{display:flex;align-items:flex-end;gap:2.5px;height:16px}
+.art .bars i{width:3px;border-radius:2px;background:var(--rad);animation:eq .9s ease-in-out infinite}
+.art .bars i:nth-child(1){height:40%}
+.art .bars i:nth-child(2){height:90%;animation-delay:.15s}
+.art .bars i:nth-child(3){height:60%;animation-delay:.3s}
+.art .bars i:nth-child(4){height:100%;animation-delay:.45s}
+.art .bars i:nth-child(5){height:55%;animation-delay:.6s}
+@keyframes eq{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
+.np{display:flex;align-items:center;gap:10px;padding:11px 12px;margin-top:10px;border-radius:13px;
+  background:var(--card);border:1px solid var(--line)}
+.np .th{position:relative;width:36px;height:36px;flex:0 0 36px;border-radius:9px;overflow:hidden;display:grid;place-items:center;
+  background:#0e1319;border:1px solid var(--line)}
+.np .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.np .th span{font-size:14px;font-weight:800;color:var(--acc)}
+.np .meta{flex:1 1 auto;min-width:0}
+.np .nm{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np .sub{font-size:10.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.favb{width:40px;height:40px;flex:0 0 40px;border-radius:11px;display:grid;place-items:center;
+  background:var(--card2);border:1px solid var(--line);color:#77838f;
+  transition:color .15s,border-color .15s,background .15s,transform .12s}
+.favb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.favb.on{color:#a78bfa;border-color:rgba(167,139,250,.6);background:rgba(167,139,250,.15)}
+.favb.on svg{fill:currentColor}
+.favb:active{transform:scale(.94)}
+.ovl{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:7px;padding:14px;text-align:center;background:rgba(10,6,6,.95)}
+.ovl[hidden]{display:none}
+.ovl .ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,82,82,.14);border:1px solid rgba(255,82,82,.45);color:var(--bad);font-size:18px;font-weight:800}
+.ovl h3{font-size:13.5px;font-weight:800;color:#ffb3b3}
+.ovl p{font-size:11.5px;color:#c9b4b4;max-width:280px;line-height:1.45}
+.ovl .acts{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;justify-content:center}
+.ovl button{padding:8px 13px;border-radius:10px;font-size:12.5px;font-weight:700}
+.ovl .retry{background:var(--bad);color:#200}
+.ovl .back{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+.hint{font-size:11.5px;color:#a8b6c4;text-align:center;margin-top:12px}
+/* ઉમેરો ફોર્મ */
+.form{display:flex;flex-direction:column;gap:11px;margin-top:4px}
+.fld{display:flex;flex-direction:column;gap:5px}
+.fld label{font-size:11.5px;font-weight:700;color:var(--mut);letter-spacing:.2px}
+.fld input,.fld select{width:100%;padding:12px;border-radius:11px;background:var(--card);border:1px solid var(--line);
+  color:var(--txt);font-size:14px;font-family:inherit;-webkit-appearance:none;appearance:none}
+.fld input:focus,.fld select:focus{outline:none;border-color:var(--acc);background:var(--card2)}
+.fld input::placeholder{color:#5c6874}
+.fld select{background-image:linear-gradient(45deg,transparent 50%,#8b98a7 50%),linear-gradient(135deg,#8b98a7 50%,transparent 50%);
+  background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px,5px 5px;
+  background-repeat:no-repeat;padding-right:34px}
+.save{width:100%;padding:13px;border-radius:12px;font-size:14.5px;font-weight:800;color:#20160a;
+  background:linear-gradient(145deg,#ffb347,var(--acc));box-shadow:0 4px 16px rgba(255,159,28,.2)}
+.save:active{transform:scale(.99)}
+.fmsg{font-size:12px;border-radius:10px;padding:9px 11px;line-height:1.45}
+.fmsg[hidden]{display:none}
+.fmsg.ok{color:#9ef0b8;background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.3)}
+.fmsg.bad{color:#ffc86b;background:rgba(255,159,28,.1);border:1px solid rgba(255,159,28,.3)}
+/* મારા ઉમેરેલા સ્ટેશન */
+.mine{margin-top:18px}
+.mine .hd2{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 3px 7px;
+  font-size:11px;font-weight:800;letter-spacing:.6px;color:#7d8b9a;text-transform:uppercase}
+.row{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:11px;
+  background:var(--card);border:1px solid var(--line);margin-bottom:7px}
+.row .rm{flex:1 1 auto;min-width:0}
+.row .rn{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .ru{font-size:10.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .cat2{font-size:9px;font-weight:700;color:#8b98a7;border:1px solid #2a3440;border-radius:6px;
+  padding:0 4px;line-height:1.6;flex:0 0 auto}
+.del{width:32px;height:32px;flex:0 0 32px;border-radius:9px;display:grid;place-items:center;
+  background:rgba(255,82,82,.1);border:1px solid rgba(255,82,82,.35);color:#ff8f8f;
+  font-size:14px;font-weight:700;transition:background .12s}
+.del:active{background:rgba(255,82,82,.22)}
+.del.arm{width:auto;flex:0 0 auto;padding:0 9px;height:32px;font-size:11.5px;
+  background:var(--bad);border-color:var(--bad);color:#200}
+/* કોપી */
+.copy{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin-top:14px;padding:10px;
+  border-radius:10px;font-size:12px;font-weight:700;color:#9fb0c2;background:transparent;
+  border:1px dashed #33404e}
+.copy[hidden]{display:none}
+.copy:active{background:var(--card)}
+.copy svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.cpmsg{font-size:11px;color:#7dd3fc;text-align:center;margin-top:7px}
+.cpmsg[hidden]{display:none}
+.cptxt{width:100%;height:104px;margin-top:8px;padding:9px;border-radius:10px;background:#0b0f14;
+  border:1px solid var(--line);color:var(--txt);font-size:11px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.cptxt[hidden]{display:none}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- ===================== સ્ક્રીન 1: હોમ ===================== -->
+<section class="sc on" id="scHome">
+  <div class="hd">
+    <div class="mark"><img src="data:image/jpeg;base64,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" alt="અલખ સમાચાર"></div>
+    <div>
+      <h1>અલખ સમાચાર</h1>
+      <p>લાઇવ ટીવી અને લાઇવ રેડિયો</p>
+    </div>
+  </div>
+
+  <div class="srch" role="search">
+    <svg class="mg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.6"/><path d="M15.4 15.4 21 21"/></svg>
+    <input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off"
+      autocapitalize="off" spellcheck="false" placeholder="ચેનલ કે સ્ટેશન શોધો"
+      aria-label="ચેનલ કે સ્ટેશન શોધો">
+    <button class="clr" id="qClr" type="button" aria-label="શોધ ખાલી કરો" title="શોધ ખાલી કરો">✕</button>
+  </div>
+  <div class="sres" id="sres" hidden></div>
+
+  <div class="tiles" id="tiles">
+    <button class="tile hin" data-tab="hin">
+      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2.5"/><path d="M8 2.5l4 3.5 4-3.5"/></svg></span>
+      <span class="tt"><span class="nm">હિન્દી ટીવી</span><span class="sub" id="cntHin">ચેનલો લોડ થાય છે…</span></span>
+      <span class="arw">›</span>
+    </button>
+    <button class="tile guj" data-tab="guj">
+      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2.5"/><path d="M8 2.5l4 3.5 4-3.5"/></svg></span>
+      <span class="tt"><span class="nm">ગુજરાતી ટીવી</span><span class="sub" id="cntGuj">ચેનલો લોડ થાય છે…</span></span>
+      <span class="arw">›</span>
+    </button>
+    <button class="tile rad" data-tab="rad">
+      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 17.5a8 8 0 0 1 0-11M17.5 6.5a8 8 0 0 1 0 11"/></svg></span>
+      <span class="tt"><span class="nm">રેડિયો</span><span class="sub" id="cntRad">સ્ટેશનો લોડ થાય છે…</span></span>
+      <span class="arw">›</span>
+    </button>
+    <button class="tile fav" data-go="fav">
+      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.1l-1.5-1.4C5.4 14 2 10.9 2 7.2 2 4.2 4.4 2 7.4 2c1.7 0 3.4.8 4.6 2.1C13.2 2.8 14.9 2 16.6 2 19.6 2 22 4.2 22 7.2c0 3.7-3.4 6.8-8.5 11.5L12 20.1z"/></svg></span>
+      <span class="tt"><span class="nm">ફેવરિટ</span><span class="sub" id="cntFav">હજી ખાલી છે</span></span>
+      <span class="arw">›</span>
+    </button>
+    <button class="tile add" data-go="add">
+      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8.2v7.6M8.2 12h7.6"/></svg></span>
+      <span class="tt"><span class="nm">સ્ટેશન ઉમેરો</span><span class="sub">નામ અને લિંક નાખો</span></span>
+      <span class="arw">›</span>
+    </button>
+  </div>
+
+  <div class="note" id="note" hidden></div>
+  <div class="social">
+    <a class="soc fb" href="https://www.facebook.com/profile.php?id=100063935100582" target="_blank" rel="noopener" aria-label="Facebook">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 21v-7.1h2.4l.4-2.8h-2.8V9.3c0-.8.2-1.4 1.4-1.4h1.5V5.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.1H8v2.8h2.4V21h3z"/></svg>
+    </a>
+    <a class="soc mail" href="mailto:alakhsamachar@gmail.com" aria-label="Email">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.6"/><path d="M3.6 7l8.4 5.9L20.4 7"/></svg>
+    </a>
+    <a class="soc tg" href="https://t.me/navin_jaypal" target="_blank" rel="noopener" aria-label="Telegram">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 4.4 2.9 11.5c-1 .4-1 1.7 0 2l4.6 1.5 1.7 5.1c.3.9 1.4 1.1 2 .4l2.4-2.6 4.6 3.4c.7.5 1.7.1 1.9-.8l3-14.6c.2-1-.7-1.8-1.7-1.5zM8.9 14.3l8.6-5.6-7 6.6-.3 3-1.3-4z"/></svg>
+    </a>
+  </div>
+
+  <div class="ft">અલખ સમાચાર · લાઇવ ટીવી અને રેડિયો</div>
+</section>
+
+<!-- ===================== સ્ક્રીન 2: ચેનલ ગ્રિડ ===================== -->
+<section class="sc" id="scGrid">
+  <div class="bar">
+    <button class="bk" id="gBack" aria-label="પાછા">‹</button>
+    <div class="tt"><div class="nm" id="gTitle">ચેનલો</div><div class="sub" id="gSub"></div></div>
+  </div>
+  <div id="gList"></div>
+</section>
+
+<!-- ===================== સ્ક્રીન 4: ફેવરિટ ===================== -->
+<section class="sc" id="scFav">
+  <div class="bar">
+    <button class="bk" id="fBack" aria-label="પાછા">‹</button>
+    <div class="tt"><div class="nm">ફેવરિટ</div><div class="sub" id="fSub"></div></div>
+  </div>
+  <div id="fList"></div>
+  <button class="copy" id="fCopy" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V5.6A1.6 1.6 0 0 1 6.6 4H15"/></svg>
+    યાદી કોપી કરો
+  </button>
+  <div class="cpmsg" id="fCpMsg" hidden></div>
+  <textarea class="cptxt" id="fCpTa" readonly hidden></textarea>
+</section>
+
+<!-- ===================== સ્ક્રીન 5: સ્ટેશન ઉમેરો ===================== -->
+<section class="sc" id="scAdd">
+  <div class="bar">
+    <button class="bk" id="aBack" aria-label="પાછા">‹</button>
+    <div class="tt"><div class="nm">સ્ટેશન ઉમેરો</div><div class="sub">નામ, લિંક અને વિભાગ</div></div>
+  </div>
+  <div class="form">
+    <div class="fld">
+      <label for="aName">સ્ટેશનનું નામ</label>
+      <input id="aName" type="text" placeholder="જેમ કે: મારો રેડિયો" autocomplete="off" maxlength="60">
+    </div>
+    <div class="fld">
+      <label for="aUrl">લિંક (https:// થી શરૂ)</label>
+      <input id="aUrl" type="text" inputmode="url" placeholder="https://…" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+    <div class="fld">
+      <label for="aCat">કયો વિભાગ</label>
+      <select id="aCat">
+        <option value="rad">રેડિયો</option>
+        <option value="hin">હિન્દી ટીવી</option>
+        <option value="guj">ગુજરાતી ટીવી</option>
+      </select>
+    </div>
+    <button class="save" id="aSave" type="button">સાચવો</button>
+    <div class="fmsg" id="aMsg" hidden></div>
+  </div>
+  <div class="mine">
+    <div class="hd2"><span>મારા ઉમેરેલા સ્ટેશન</span><span id="aCnt"></span></div>
+    <div id="aList"></div>
+    <button class="copy" id="aCopy" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V5.6A1.6 1.6 0 0 1 6.6 4H15"/></svg>
+      યાદી કોપી કરો
+    </button>
+    <div class="cpmsg" id="aCpMsg" hidden></div>
+    <textarea class="cptxt" id="aCpTa" readonly hidden></textarea>
+  </div>
+</section>
+
+<!-- ===================== સ્ક્રીન 3: પ્લેયર ===================== -->
+<section class="sc" id="scPlay">
+  <div class="bar">
+    <button class="bk" id="pBack" aria-label="પાછા">‹</button>
+    <div class="tt"><div class="nm" id="pTitle">—</div><div class="sub" id="pSub"></div></div>
+  </div>
+  <div class="stage" id="stage">
+    <video id="video" playsinline webkit-playsinline controls preload="none" hidden></video>
+    <audio id="audio" preload="none"></audio>
+    <div class="art" id="art">
+      <div class="pic" id="artPic"><span>♪</span></div>
+      <div class="nm" id="artName">—</div>
+      <div class="bars"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="ovl" id="ovl" hidden>
+      <div class="ic">!</div>
+      <h3 id="ovlTitle">ચેનલ નથી ચાલતી</h3>
+      <p id="ovlMsg"></p>
+      <div class="acts">
+        <button class="retry" id="ovlRetry">ફરી પ્રયત્ન</button>
+        <button class="back" id="ovlBack">પાછા</button>
+      </div>
+    </div>
+  </div>
+  <div class="np">
+    <div class="th" id="npTh"><span>અ</span></div>
+    <div class="meta"><div class="nm" id="npName">—</div><div class="sub" id="npSub"></div></div>
+    <button class="favb" id="favBtn" type="button" aria-label="ફેવરિટમાં ઉમેરો" title="ફેવરિટમાં ઉમેરો">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.1l-1.5-1.4C5.4 14 2 10.9 2 7.2 2 4.2 4.4 2 7.4 2c1.7 0 3.4.8 4.6 2.1C13.2 2.8 14.9 2 16.6 2 19.6 2 22 4.2 22 7.2c0 3.7-3.4 6.8-8.5 11.5L12 20.1z"/></svg>
+    </button>
+  </div>
+  <div class="hint" id="pHint">ચેનલ બદલવા ઉપર ‹ દબાવો</div>
+</section>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ==================== સેટિંગ ==================== */
+  /* રેડિયોની યાદી હવે playlist.m3u ફાઇલમાં છે (index.html ની બાજુમાં જ).
+     ક્રમ: પહેલાં playlist.m3u, પછી gist, પછી નીચે પેજમાં સાચવેલી યાદી. */
+  var RADIO_M3U = "#EXTM3U\n\n#EXTINF:-1,AIR Bhuj\nhttp://117.254.199.9:8081/source\n\n#EXTINF:-1,જૂનાગઢ જીનવાણી \nhttps://stream.dbhatt.org/radio/8020/junagadh_janvani.mp3\n\n#EXTINF:-1,રાજકોટ\nhttps://d1cvqgmbcpg5yn.cloudfront.net/a70ba921067c93ce/a70ba921067c93ce.m3u8\n\n#EXTINF:-1,AIR Delhi FM Gold\nhttps://airhlspush.pc.cdn.bitgravity.com/httppush/hlspbaudio005/hlspbaudio005_Auto.m3u8\n\n#EXTINF:-1,AIR Vividh Bharathi\nhttp://air.pc.cdn.bitgravity.com/air/live/pbaudio001/playlist.m3u8\n\n#EXTINF:-1,Bollywood \nhttp://cast2.asurahosting.com:8569/stream\n\n#EXTINF:-1,Bollywood 2000's Radio\nhttps://2.mystreaming.net:443/uber/bollywood2000s/icecast.audio\n\n#EXTINF:-1,Goldy Sarvaani\nhttps://stream-144.zeno.fm/c5bt9h37bm8uv?zs=ZVss0s2LRgma-Hxhalnvlg\n\n#EXTINF:-1,Kishore Kumar Hits\nhttps://stream-151.zeno.fm/0ghtfp8ztm0uv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiIwZ2h0ZnA4enRtMHV2IiwiaG9zdCI6InN0cmVhbS0xNTEuemVuby5mbSIsInJ0dGwiOjUsImp0aSI6ImxhaFd1VDNCUXQtVndOMC1DQUFTZEEiLCJpYXQiOjE3MzM4NzEwMzYsImV4cCI6MTczMzg3MTA5Nn0.K_cTwC9mG_5aYN7UOk1_eQ6gSiTS_W6jTeOEPmBDfxg\n\n#EXTINF:-1,LOCA FM Trance\nhttp://s3.we4stream.com:8045/liv?2\n\n#EXTINF:-1,Mohammed Rafi\nhttps://stream-172.zeno.fm/6yqvumgfxtzuv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiI2eXF2dW1nZnh0enV2IiwiaG9zdCI6InN0cmVhbS0xNzIuemVuby5mbSIsInJ0dGwiOjUsImp0aSI6Ijl4TFQxbC13VDZTcDlDdnlBamNRUUEiLCJpYXQiOjE3MzM4NjUxMjAsImV4cCI6MTczMzg2NTE4MH0.6pssWO8-dv0gSlAuGMF3t7FEv7bLkC4UI_fvO2quSqY\n\n#EXTINF:-1,Palanpur 90.4\nhttps://d1kddbxhain4yt.cloudfront.net/bkdmradio.m3u8\n\n#EXTINF:-1,Radio Mirchi Hindi\nhttps://eu8.fastcast4u.com/proxy/clyedupq/stream\n\n#EXTINF:-1,Rangilo Gujarat\nhttps://radio.garden/api/ara/content/listen/YGKZ3I7w/channel.mp3?1787846671250\n";
+  var PLS = [
+    { id: "hin", label: "હિન્દી ટીવી", type: "tv", unit: "ચેનલ",
+      url: "https://iptv-org.github.io/iptv/languages/hin.m3u" },
+    { id: "guj", label: "ગુજરાતી ટીવી", type: "tv", unit: "ચેનલ",
+      url: "https://iptv-org.github.io/iptv/languages/guj.m3u" },
+    { id: "rad", label: "રેડિયો", type: "radio", unit: "સ્ટેશન",
+      local: "playlist.m3u",
+      url: "https://gist.githubusercontent.com/Njaypal/e52823b120c6dc3cf71282ab55465894/raw/Radionk.m3u",
+      fallback: RADIO_M3U }
+  ];
+
+  /* 14-12-2026 ના રોજ ચેક કરેલા બંધ સ્ટેશન. ચાલુ થાય તો લાઇન કાઢી નાખો.
+     (રાજકોટની જૂની 404 લિંક પણ અહીં રાખી છે, જેથી ફરી કદી યાદીમાં આવે તો ખબર પડે.) */
+  var DEAD = {
+    "https://d1tmej9eu7kw5c.cloudfront.net/0387680fa6c6da33/0387680fa6c6da33.m3u8": 1,
+    "https://radio.garden/api/ara/content/listen/YGKZ3I7w/channel.mp3?1787846671250": 1
+  };
+  var HLS_SRC = [
+    "https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js",
+    "https://unpkg.com/hls.js@1.5.17/dist/hls.min.js"
+  ];
+  var GUJ = {
+    news: "સમાચાર", religious: "ધાર્મિક", entertainment: "મનોરંજન", movies: "ફિલ્મ",
+    music: "સંગીત", general: "સામાન્ય", business: "ધંધો", sports: "રમત", kids: "બાળ",
+    education: "શિક્ષણ", culture: "સંસ્કૃતિ", lifestyle: "જીવનશૈલી", cooking: "રસોઈ",
+    documentary: "દસ્તાવેજી", comedy: "કોમેડી", classic: "ક્લાસિક", travel: "પ્રવાસ",
+    weather: "હવામાન", legislative: "ધારાસભા", animation: "એનિમેશન", outdoor: "આઉટડોર"
+  };
+  var ORDER = ["news", "religious", "entertainment", "movies", "music", "general", "business",
+    "sports", "kids", "education", "culture", "lifestyle", "cooking", "documentary", "comedy",
+    "classic", "travel", "weather", "legislative", "animation", "outdoor"];
+  var MSG = {
+    insecure: "આ ચેનલની લિંક http:// થી શરૂ થાય છે. પેજ https પર ચાલે છે, એટલે બ્રાઉઝર આ ચેનલ રોકે છે.",
+    network: "ચેનલની લિંક જવાબ આપતી નથી. થોડી વાર પછી ફરી પ્રયત્ન કરો.",
+    media: "આ ચેનલનું ફોર્મેટ આ ફોનમાં ચાલતું નથી.",
+    timeout: "ચેનલ શરૂ થવામાં ઘણો સમય લાગ્યો, એટલે પ્લે બંધ કરી દીધો છે.",
+    library: "પ્લેયર લાઇબ્રેરી લોડ ન થઈ. ઇન્ટરનેટ ચેક કરીને ફરી પ્રયત્ન કરો.",
+    unsupported: "આ ફોનનું બ્રાઉઝર આ પ્રકારની ચેનલ સપોર્ટ કરતું નથી.",
+    gesture: "પ્લે શરૂ થઈ શક્યો નહીં. ચેનલ પર ફરી ટેપ કરો.",
+    empty: "આ ચેનલ ખાલી છે."
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var scHome = $("scHome"), scGrid = $("scGrid"), scPlay = $("scPlay"),
+      scFav = $("scFav"), scAdd = $("scAdd");
+  var gList = $("gList"), gTitle = $("gTitle"), gSub = $("gSub");
+  var fList = $("fList"), fSub = $("fSub"), aList = $("aList"), aCnt = $("aCnt");
+  var favBtn = $("favBtn"), pHint = $("pHint");
+  var videoEl = $("video"), audioEl = $("audio"), artEl = $("art"),
+      artPic = $("artPic"), artName = $("artName");
+  var ovl = $("ovl"), ovlMsg = $("ovlMsg"), ovlRetry = $("ovlRetry"), ovlBack = $("ovlBack");
+  var npTh = $("npTh"), npName = $("npName"), npSub = $("npSub");
+  var pTitle = $("pTitle"), pSub = $("pSub"), noteEl = $("note");
+  var qEl = $("q"), qClr = $("qClr"), sres = $("sres"), tilesEl = $("tiles");
+
+  var data = {}, failedPl = [], renderedTab = null;
+  var state = { tab: null, screen: "home" };
+
+  /* ==================== ફોનમાં સાચવો (localStorage) ====================
+     ફેવરિટ અને ઉમેરેલા સ્ટેશન ફોનમાં જ રહે છે. પેજ બંધ કરો કે ફોન બંધ કરો, યાદી રહે છે. */
+  var LS_FAV = "alakh.fav.v1", LS_MINE = "alakh.mine.v1";
+  var favs = [], mine = [];
+
+  function lsGet(k) {
+    try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; }
+  }
+  function lsSet(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; }
+  }
+  function okList(a) {
+    var out = [], i, r;
+    if (!a || !a.length) return out;
+    for (i = 0; i < a.length; i++) {
+      r = a[i];
+      if (r && typeof r === "object" && typeof r.u === "string" && r.u) {
+        out.push({ u: r.u, n: String(r.n || ""), c: String(r.c || "rad"),
+          g: String(r.g || ""), l: String(r.l || "") });
+      }
+    }
+    return out;
+  }
+  function loadStore() {
+    favs = okList(lsGet(LS_FAV));
+    mine = okList(lsGet(LS_MINE));
+  }
+
+  function plOf(cat) {
+    for (var i = 0; i < PLS.length; i++) if (PLS[i].id === cat) return PLS[i];
+    return PLS[0];
+  }
+  function catShort(cat) {
+    return cat === "hin" ? "હિન્દી" : (cat === "guj" ? "ગુજરાતી" : "રેડિયો");
+  }
+  function favIndex(url) {
+    for (var i = 0; i < favs.length; i++) if (favs[i].u === url) return i;
+    return -1;
+  }
+  function isFav(url) { return favIndex(url) > -1; }
+
+  function setFavState() {
+    var on = !!(current && isFav(current.url));
+    favBtn.classList.toggle("on", on);
+    favBtn.setAttribute("aria-label", on ? "ફેવરિટમાંથી કાઢો" : "ફેવરિટમાં ઉમેરો");
+    favBtn.setAttribute("title", on ? "ફેવરિટમાંથી કાઢો" : "ફેવરિટમાં ઉમેરો");
+  }
+
+  function toggleFav(ch) {
+    var i = favIndex(ch.url);
+    if (i > -1) favs.splice(i, 1);
+    else favs.push({ u: ch.url, n: ch.display, c: ch.pl.id, g: ch.glabel || "", l: ch.logo || "" });
+    lsSet(LS_FAV, favs);
+    paintFavCount();
+    setFavState();
+    if (state.screen === "fav") renderFav();
+    return i === -1;
+  }
+
+  function recItem(rec) {
+    var pl = plOf(rec.c);
+    return { url: rec.u, display: rec.n || "સ્ટેશન", glabel: rec.g || pl.label,
+      logo: rec.l || "", pl: pl, gkey: "", dead: blocked(rec.u) || !!DEAD[rec.u] };
+  }
+  function mineFor(tab) {
+    var out = [], i;
+    for (i = 0; i < mine.length; i++) if (mine[i].c === tab) out.push(mine[i]);
+    return out;
+  }
+  function mineItem(rec, pl) {
+    return { url: rec.u, display: rec.n || "સ્ટેશન", glabel: "મારા ઉમેરેલા", logo: "",
+      pl: pl, gkey: "", dead: blocked(rec.u) || !!DEAD[rec.u] };
+  }
+
+  function paintFavCount() {
+    var el = $("cntFav"), tv = 0, i;
+    if (!el) return;
+    if (!favs.length) { el.textContent = "હજી ખાલી છે"; return; }
+    for (i = 0; i < favs.length; i++) if (favs[i].c !== "rad") tv++;
+    el.textContent = favs.length + (tv === favs.length ? " ચેનલ" : " સ્ટેશન");
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  /* ==================== M3U વાંચો ==================== */
+  function parseM3U(text, pl) {
+    var out = [], cur = null, lines = String(text).split(/\r?\n/), i, l, t, comma;
+    for (i = 0; i < lines.length; i++) {
+      l = lines[i].trim();
+      if (!l) continue;
+      if (/^#EXTINF/i.test(l)) {
+        t = {};
+        l.replace(/([A-Za-z0-9_-]+)="([^"]*)"/g, function (_, k, v) { t[k.toLowerCase()] = v; return ""; });
+        comma = l.lastIndexOf(",");
+        cur = {
+          name: (comma > -1 ? l.slice(comma + 1) : "").trim(),
+          group: (t["group-title"] || "").trim(),
+          logo: (t["tvg-logo"] || "").trim(),
+          pl: pl
+        };
+      } else if (/^#EXTGRP:/i.test(l)) {
+        if (cur) cur.group = l.slice(8).trim();
+      } else if (l.charAt(0) === "#") {
+        continue;
+      } else if (cur) { cur.url = l; out.push(cur); cur = null; }
+    }
+    return out;
+  }
+
+  function cleanName(n) {
+    var m = String(n).match(/\s*\((\d{3,4}p)\)\s*$/i);
+    return m ? String(n).slice(0, m.index).trim() : String(n).trim();
+  }
+
+  function gKey(g) { return g ? String(g).split(";")[0].trim().toLowerCase() : ""; }
+  function gLabel(key, raw) { return (key && GUJ[key]) || (raw ? String(raw).split(";")[0].trim() : ""); }
+  function gRank(key) { var i = ORDER.indexOf(key); return i < 0 ? 50 : i; }
+
+  function blocked(url) { return location.protocol === "https:" && /^http:\/\//i.test(url); }
+
+  function buildItems(txt, pl) {
+    var raw = parseM3U(txt, pl), items = [], seen = {};
+    for (var i = 0; i < raw.length; i++) {
+      var c = raw[i];
+      if (!c.url || seen[c.url]) continue;
+      seen[c.url] = 1;
+      var k = gKey(c.group);
+      c.display = cleanName(c.name) || (pl.type === "radio" ? "સ્ટેશન" : "ચેનલ");
+      c.gkey = k;
+      c.glabel = gLabel(k, c.group) || pl.label;
+      c.dead = blocked(c.url) || !!DEAD[c.url];
+      items.push(c);
+    }
+    if (!items.length) throw new Error("ખાલી યાદી");
+    items.sort(function (a, b) {
+      return gRank(a.gkey) - gRank(b.gkey) ||
+        a.glabel.localeCompare(b.glabel, "gu") ||
+        a.display.localeCompare(b.display, "gu");
+    });
+    return items;
+  }
+
+  function setPl(pl, items, src) {
+    data[pl.id] = { ok: true, items: items, pl: pl, src: src || "remote",
+      saved: src === "embedded" };
+    paintCounts();
+    if (state.screen === "grid" && state.tab === pl.id) { renderedTab = null; renderGrid(pl.id); }
+    refreshSearch();
+  }
+
+  function fetchTxt(u) {
+    return fetch(u, { mode: "cors", cache: "no-cache" }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.text();
+    });
+  }
+
+  /* યાદી ત્રણ જગ્યાએથી વાંચીએ છીએ, ક્રમમાં:
+     1) playlist.m3u  (index.html ની બાજુમાં જ; સાઇટ પર જ સર્વ થાય, એટલે કોઈ બ્લોક નહીં)
+     2) gist         (ઇન્ટરનેટ પરથી, જો ખૂલે તો)
+     3) પેજમાં સાચવેલી યાદી (છેલ્લો ઉપાય) */
+  function load(pl) {
+    var srcs = [];
+    if (pl.local) srcs.push({ kind: "local", url: pl.local });
+    if (pl.url) srcs.push({ kind: "remote", url: pl.url });
+    var i = 0, lastErr = null;
+
+    function step() {
+      if (i >= srcs.length) return Promise.reject(lastErr || new Error("ખાલી યાદી"));
+      var s = srcs[i++];
+      return fetchTxt(s.url).then(function (txt) {
+        setPl(pl, buildItems(txt, pl), s.kind);
+      }).catch(function (e) { lastErr = e; return step(); });
+    }
+
+    step().catch(function (e) {
+      /* ત્રણેય ન ખૂલે તો પેજમાં સાચવેલી યાદી ચાલુ કરો */
+      if (pl.fallback) {
+        try { setPl(pl, buildItems(pl.fallback, pl), "embedded"); return; } catch (e2) {}
+      }
+      data[pl.id] = { ok: false, items: [], pl: pl, err: String((e && e.message) || e) };
+      paintCounts();
+      if (state.screen === "grid" && state.tab === pl.id) { renderedTab = null; renderGrid(pl.id); }
+      refreshSearch();
+    });
+  }
+
+  function paintCounts() {
+    var ids = { hin: "cntHin", guj: "cntGuj", rad: "cntRad" }, failed = [];
+    PLS.forEach(function (pl) {
+      var d = data[pl.id], el = $(ids[pl.id]);
+      if (!d) return;
+      if (!d.ok) { failed.push(pl.label); el.textContent = "લોડ ન થઈ"; return; }
+      el.textContent = d.items.length + " " + pl.unit;
+    });
+    failedPl = failed;
+    if (failed.length) {
+      noteEl.hidden = false;
+      noteEl.textContent = (failed.length === 1 ? failed[0] + " યાદી લોડ ન થઈ. " : failed.join(", ") + " યાદી લોડ ન થઈ. ") +
+        "બાકીની યાદીઓ ચાલુ છે. ઇન્ટરનેટ ચેક કરીને પેજ ફરી ખોલો.";
+    } else { noteEl.hidden = true; }
+  }
+
+  /* ==================== ગ્રિડ દોરો ==================== */
+  function renderGrid(tab) {
+    var pl = null;
+    PLS.forEach(function (p) { if (p.id === tab) pl = p; });
+    if (!pl) return;
+    renderedTab = tab;
+    gTitle.textContent = pl.label;
+    var d = data[tab], mm = mineFor(tab), items = [], k;
+
+    if (d && d.ok) items = d.items.slice();
+    for (k = 0; k < mm.length; k++) items.push(mineItem(mm[k], pl));
+
+    if (!d) {
+      gSub.textContent = "લોડ થાય છે…";
+      gList.innerHTML = '<div class="empty">ચેનલોની યાદી આવી રહી છે…</div>';
+      return;
+    }
+    if (!d.ok && !items.length) {
+      gSub.textContent = "";
+      gList.innerHTML = '<div class="empty">આ યાદી લોડ ન થઈ. ઇન્ટરનેટ ચેક કરીને પેજ ફરી ખોલો.</div>';
+      return;
+    }
+    gSub.textContent = items.length + " " + pl.unit +
+      (d.ok ? (d.src === "local" ? " · playlist.m3u માંથી" :
+        (d.src === "embedded" ? " · પેજમાં સાચવેલી યાદી" : "")) : " · યાદી લોડ ન થઈ");
+
+    var html = "", lastG = null, i, c, tag;
+    for (i = 0; i < items.length; i++) {
+      c = items[i];
+      if (c.glabel !== lastG) {
+        if (lastG !== null) html += "</div>";
+        if (c.glabel && c.glabel !== pl.label) html += '<div class="gsec">' + esc(c.glabel) + "</div>";
+        html += '<div class="grid">';
+        lastG = c.glabel;
+      }
+      tag = c.dead ? '<span class="tag">ન ચાલે</span>' : "";
+      html += '<button class="ch' + (c.dead ? " dead" : "") + '" data-u="' + esc(c.url) + '">' +
+        '<span class="no">' + (i + 1) + "</span>" +
+        '<span class="lg">' + (c.logo ? '<img loading="lazy" decoding="async" alt="" src="' + esc(c.logo) + '">' : "") +
+        '<span>' + esc(c.display.charAt(0).toUpperCase()) + "</span></span>" +
+        '<span class="nm">' + esc(c.display) + "</span>" + tag + "</button>";
+    }
+    if (lastG !== null) html += "</div>";
+    gList.innerHTML = html || '<div class="empty">કોઈ ચેનલ મળી નહીં.</div>';
+  }
+
+  /* ==================== ફેવરિટ સ્ક્રીન ==================== */
+  function renderFav() {
+    fSub.textContent = favs.length ? favs.length + " સ્ટેશન" : "";
+    if (!favs.length) {
+      fList.innerHTML = '<div class="empty">હજી કોઈ ફેવરિટ નથી.<br>કોઈ સ્ટેશન ચાલુ કરો, પછી ♥ દબાવો.</div>';
+      $("fCopy").hidden = true;
+      $("fCpMsg").hidden = true;
+      $("fCpTa").hidden = true;
+      return;
+    }
+    $("fCopy").hidden = false;
+    var html = '<div class="grid">', i, it, tag;
+    for (i = 0; i < favs.length; i++) {
+      it = recItem(favs[i]);
+      tag = it.dead ? '<span class="tag">ન ચાલે</span>' :
+        '<span class="tag cat">' + esc(catShort(favs[i].c)) + "</span>";
+      html += '<button class="ch' + (it.dead ? " dead" : "") + '" data-u="' + esc(it.url) +
+        '" data-cat="' + esc(catShort(favs[i].c)) + '">' +
+        '<span class="no">' + (i + 1) + "</span>" +
+        '<span class="lg">' + (it.logo ? '<img loading="lazy" decoding="async" alt="" src="' + esc(it.logo) + '">' : "") +
+        '<span>' + esc(it.display.charAt(0).toUpperCase()) + "</span></span>" +
+        '<span class="nm">' + esc(it.display) + "</span>" + tag + "</button>";
+    }
+    fList.innerHTML = html + "</div>";
+    markActive();
+  }
+
+  /* ==================== મારા ઉમેરેલા સ્ટેશન ==================== */
+  function renderMine() {
+    aCnt.textContent = mine.length ? mine.length + "" : "";
+    if (!mine.length) {
+      aList.innerHTML = '<div class="empty" style="padding:14px 10px;font-size:12px">હજી કોઈ સ્ટેશન ઉમેર્યું નથી.</div>';
+      $("aCopy").hidden = true;
+      $("aCpMsg").hidden = true;
+      $("aCpTa").hidden = true;
+      return;
+    }
+    $("aCopy").hidden = false;
+    var html = "", i, r;
+    for (i = 0; i < mine.length; i++) {
+      r = mine[i];
+      html += '<div class="row">' +
+        '<div class="rm"><div class="rn">' + esc(r.n) + '</div>' +
+        '<div class="ru">' + esc(r.u) + "</div></div>" +
+        '<span class="cat2">' + esc(catShort(r.c)) + "</span>" +
+        '<button class="del" type="button" data-del="' + esc(r.u) + '" aria-label="કાઢી નાખો">✕</button>' +
+        "</div>";
+    }
+    aList.innerHTML = html;
+  }
+
+  /* ==================== શોધ ==================== */
+  /* નામ ગુજરાતીમાં હોય કે અંગ્રેજીમાં, બંને ચાલે એ માટે બે રીતે સરખાવીએ છીએ:
+     1) સીધું નામ (ખાલી જગ્યા કાઢીને), 2) સ્વર કાઢીને વ્યંજન.
+     "સંદેશ" → sndsh, "Sandesh News" → sndshnws, "રાજકોટ" → rjkt, "Rajkot" → rjkt */
+  var GC = {
+    "ક": "k", "ખ": "kh", "ગ": "g", "ઘ": "gh", "ઙ": "ng",
+    "ચ": "ch", "છ": "chh", "જ": "j", "ઝ": "jh", "ઞ": "n",
+    "ટ": "t", "ઠ": "th", "ડ": "d", "ઢ": "dh", "ણ": "n",
+    "ત": "t", "થ": "th", "દ": "d", "ધ": "dh", "ન": "n",
+    "પ": "p", "ફ": "f", "બ": "b", "ભ": "bh", "મ": "m",
+    "ય": "y", "ર": "r", "લ": "l", "ળ": "l", "વ": "v",
+    "શ": "sh", "ષ": "sh", "સ": "s", "હ": "h",
+    "ં": "n", "ઁ": "n", "ઃ": "h", "ૐ": "om"
+  };
+  var GD = "૦૧૨૩૪૫૬૭૮૯";
+  var QDEB = 180, qTok = null;
+
+  function flat(s) {
+    return String(s == null ? "" : s).toLowerCase()
+      .replace(/[\s\u00a0\-_.·,:;!?'"()[\]{}+\/\\|&*#@]+/g, "");
+  }
+  function skel(s) {
+    var t = String(s == null ? "" : s).toLowerCase(), out = "", i, c, m, d;
+    for (i = 0; i < t.length; i++) {
+      c = t.charAt(i);
+      m = GC[c];
+      if (m) { out += m; continue; }
+      if (c >= "\u0a80" && c <= "\u0aff") {
+        d = GD.indexOf(c);
+        if (d > -1) out += d;
+        continue;                       /* ગુજરાતી સ્વર, માત્રા, વિરામ છોડી દો */
+      }
+      if (c >= "a" && c <= "z") { if ("aeiou".indexOf(c) < 0) out += c; continue; }
+      if (c >= "0" && c <= "9") out += c;
+    }
+    return out;
+  }
+  function hitScore(name, q) {
+    var fn = flat(name), fq = flat(q), kn, kq, at;
+    if (!fq) return 0;
+    if (fn === fq) return 100;
+    if (fn.indexOf(fq) === 0) return 90;
+    if (fn.indexOf(fq) > -1) return 70;
+    kq = skel(q);
+    if (kq.length < 3) return 0;
+    kn = skel(name);
+    at = kn.indexOf(kq);
+    if (at < 0) return 0;
+    return at === 0 ? 60 : 40;
+  }
+
+  /* ત્રણેય યાદી + મારા ઉમેરેલા સ્ટેશન */
+  function searchIndex() {
+    var out = [], seen = {}, p, d, i;
+    function push(ch, cat) {
+      if (!ch || !ch.url || seen[ch.url]) return;
+      seen[ch.url] = 1;
+      out.push({ ch: ch, cat: cat });
+    }
+    for (p = 0; p < PLS.length; p++) {
+      d = data[PLS[p].id];
+      if (!d || !d.ok) continue;
+      for (i = 0; i < d.items.length; i++) push(d.items[i], d.items[i].pl.id);
+    }
+    for (i = 0; i < mine.length; i++) push(mineItem(mine[i], plOf(mine[i].c)), mine[i].c);
+    return out;
+  }
+
+  function renderSearch(q) {
+    q = String(q == null ? "" : q).trim();
+    qClr.classList.toggle("on", !!q);
+    if (!q) {
+      sres.hidden = true;
+      sres.innerHTML = "";
+      tilesEl.hidden = false;
+      return;
+    }
+    tilesEl.hidden = true;
+    sres.hidden = false;
+
+    var idx = searchIndex(), hits = [], i, sc, c, cat, html, pend = 0;
+    for (i = 0; i < idx.length; i++) {
+      sc = hitScore(idx[i].ch.display, q);
+      if (sc > 0) hits.push({ it: idx[i], sc: sc, at: i });
+    }
+    hits.sort(function (a, b) { return b.sc - a.sc || a.at - b.at; });
+
+    if (!hits.length) {
+      for (i = 0; i < PLS.length; i++) if (!data[PLS[i].id]) pend++;
+      sres.innerHTML = pend ?
+        '<div class="none"><div class="t1">યાદી આવી રહી છે…</div>' +
+        '<div class="t2">ચેનલોની યાદી લોડ થાય એટલે પરિણામ અહીં દેખાશે.</div></div>' :
+        '<div class="none"><div class="t1">"' + esc(q) + '" નામની કોઈ ચેનલ કે સ્ટેશન મળી નહીં.</div>' +
+        '<div class="t2">નામ ટૂંકું લખી જુઓ, જેમ કે ABP, સંદેશ કે રાજકોટ.</div></div>';
+      return;
+    }
+
+    html = '<div class="shd">' + hits.length + " પરિણામ</div>" + '<div class="grid">';
+    for (i = 0; i < hits.length; i++) {
+      c = hits[i].it.ch;
+      cat = catShort(hits[i].it.cat);
+      html += '<button class="ch' + (c.dead ? " dead" : "") + '" data-u="' + esc(c.url) +
+        '" data-cat="' + esc(cat) + '">' +
+        '<span class="no">' + (i + 1) + "</span>" +
+        '<span class="lg">' + (c.logo ? '<img loading="lazy" decoding="async" alt="" src="' + esc(c.logo) + '">' : "") +
+        "<span>" + esc((c.display.charAt(0) || "?").toUpperCase()) + "</span></span>" +
+        '<span class="nm">' + esc(c.display) + "</span>" +
+        '<span class="tag cat">' + esc(cat) + "</span>" +
+        (c.dead ? '<span class="tag">ન ચાલે</span>' : "") +
+        "</button>";
+    }
+    sres.innerHTML = html + "</div>";
+  }
+
+  function refreshSearch() {
+    if (qEl && qEl.value) renderSearch(qEl.value);
+  }
+
+  qEl.addEventListener("input", function () {
+    if (qTok) clearTimeout(qTok);
+    qTok = setTimeout(function () { qTok = null; renderSearch(qEl.value); }, QDEB);
+  });
+  qEl.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { qEl.value = ""; renderSearch(""); return; }
+    if (e.key === "Enter") { e.preventDefault(); try { qEl.blur(); } catch (e2) {} }
+  });
+  qClr.addEventListener("click", function () {
+    if (qTok) { clearTimeout(qTok); qTok = null; }
+    qEl.value = "";
+    renderSearch("");
+    try { qEl.blur(); } catch (e) {}
+  });
+  sres.addEventListener("click", function (e) {
+    var t = e.target;
+    while (t && t !== sres) {
+      if (t.classList && t.classList.contains("ch")) {
+        var ch = findCh(t.getAttribute("data-u"));
+        if (ch) go({ s: "play", tab: state.tab, ch: ch });
+        return;
+      }
+      t = t.parentNode;
+    }
+  });
+  sres.addEventListener("error", function (e) {
+    var t = e.target;
+    if (t && t.tagName === "IMG" && t.parentNode) t.parentNode.removeChild(t);
+  }, true);
+
+  function showMsg(el, kind, text) {
+    el.hidden = false;
+    el.className = "fmsg " + kind;
+    el.textContent = text;
+  }
+
+  function normUrl(u) {
+    u = String(u || "").trim();
+    if (!u) return "";
+    if (!/^[a-z][a-z0-9+.\-]*:\/\//i.test(u)) u = "https://" + u;
+    return u;
+  }
+
+  function urlKnown(u) {
+    var i;
+    for (i = 0; i < mine.length; i++) if (mine[i].u === u) return true;
+    for (i = 0; i < favs.length; i++) if (favs[i].u === u) return true;
+    for (i = 0; i < PLS.length; i++) {
+      var d = data[PLS[i].id];
+      if (!d || !d.ok) continue;
+      for (var k = 0; k < d.items.length; k++) if (d.items[k].url === u) return true;
+    }
+    return false;
+  }
+
+  function addStation() {
+    var msg = $("aMsg"), nameEl = $("aName"), urlEl = $("aUrl"), catEl = $("aCat");
+    var name = String(nameEl.value || "").trim();
+    var url = normUrl(urlEl.value);
+    var cat = catEl.value;
+
+    if (!name) { showMsg(msg, "bad", "સ્ટેશનનું નામ લખો."); nameEl.focus(); return; }
+    if (!url) { showMsg(msg, "bad", "સ્ટેશનની લિંક લખો."); urlEl.focus(); return; }
+    if (!/^https?:\/\//i.test(url)) {
+      showMsg(msg, "bad", "લિંક http:// કે https:// થી શરૂ થવી જોઈએ."); urlEl.focus(); return;
+    }
+    var parsed = null;
+    try { parsed = new URL(url); } catch (e) { parsed = null; }
+    if (!parsed || !parsed.hostname || parsed.hostname.indexOf(".") < 0) {
+      showMsg(msg, "bad", "લિંક બરાબર નથી. પૂરી લિંક લખો, જેમ કે https://radio.example.com/stream");
+      urlEl.focus(); return;
+    }
+    if (location.protocol === "https:" && /^http:\/\//i.test(url)) {
+      showMsg(msg, "bad", "આ લિંક http:// થી છે, એટલે https પેજ પર નહીં ચાલે. https:// વાળી લિંક વાપરો.");
+      urlEl.focus(); return;
+    }
+    if (urlKnown(url)) {
+      showMsg(msg, "bad", "આ લિંક પહેલેથી યાદીમાં છે.");
+      return;
+    }
+
+    mine.push({ u: url, n: name, c: cat, g: "", l: "" });
+    var saved = lsSet(LS_MINE, mine);
+    nameEl.value = "";
+    urlEl.value = "";
+    renderMine();
+    gridStale = true;
+    showMsg(msg, "ok", saved ?
+      "સ્ટેશન સાચવાઈ ગયું. હવે \"" + plOf(cat).label + "\" વિભાગમાં દેખાશે." :
+      "સ્ટેશન ઉમેરાયું, પણ ફોનમાં સાચવી શકાયું નહીં. પેજ ફરી ખોલો તો જતું રહેશે.");
+  }
+
+  /* ==================== યાદી કોપી ==================== */
+  function m3uOf(list) {
+    var out = "#EXTM3U", i;
+    for (i = 0; i < list.length; i++) out += "\n#EXTINF:-1," + list[i].n + "\n" + list[i].u;
+    return out + "\n";
+  }
+  function legacyCopy(txt) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, txt.length);
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function copyWith(txt, msgEl, taEl) {
+    taEl.hidden = true;
+    function done(ok) {
+      if (ok) {
+        msgEl.hidden = false;
+        msgEl.textContent = "કોપી થઈ ગયું. હવે playlist.m3u માં પેસ્ટ કરી શકો.";
+      } else {
+        taEl.value = txt;
+        taEl.hidden = false;
+        taEl.focus();
+        try { taEl.select(); } catch (e) {}
+        msgEl.hidden = false;
+        msgEl.textContent = "કોપી ન થયું. નીચેનું લખાણ પસંદ કરીને હાથે કોપી કરો.";
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () { done(true); },
+        function () { done(legacyCopy(txt)); });
+    } else {
+      done(legacyCopy(txt));
+    }
+  }
+  function favM3U() { return m3uOf(favs); }
+  function mineM3U() { return m3uOf(mine); }
+
+  function flashHint(txt) {
+    pHint.textContent = txt;
+    if (flashHint.tok) clearTimeout(flashHint.tok);
+    flashHint.tok = setTimeout(function () {
+      pHint.textContent = "ચેનલ બદલવા ઉપર ‹ દબાવો";
+      flashHint.tok = null;
+    }, 1900);
+  }
+
+  /* logo ન ખૂલે તો અક્ષર દેખાય */
+  gList.addEventListener("error", function (e) {
+    var t = e.target;
+    if (t && t.tagName === "IMG" && t.parentNode) t.parentNode.removeChild(t);
+  }, true);
+
+  function cardOf(url) {
+    var boxes = [gList, fList, sres], b, cards, i;
+    for (b = 0; b < boxes.length; b++) {
+      cards = boxes[b].querySelectorAll(".ch");
+      for (i = 0; i < cards.length; i++) if (cards[i].getAttribute("data-u") === url) return cards[i];
+    }
+    return null;
+  }
+  function findCh(url) {
+    var p, d, i;
+    for (p = 0; p < PLS.length; p++) {
+      d = data[PLS[p].id];
+      if (!d || !d.ok) continue;
+      for (i = 0; i < d.items.length; i++) if (d.items[i].url === url) return d.items[i];
+    }
+    for (i = 0; i < mine.length; i++) if (mine[i].u === url) return mineItem(mine[i], plOf(mine[i].c));
+    for (i = 0; i < favs.length; i++) if (favs[i].u === url) return recItem(favs[i]);
+    return null;
+  }
+  function markActive() {
+    var boxes = [gList, fList, sres], b, cards, i;
+    for (b = 0; b < boxes.length; b++) {
+      cards = boxes[b].querySelectorAll(".ch");
+      for (i = 0; i < cards.length; i++)
+        cards[i].classList.toggle("on", !!(current && cards[i].getAttribute("data-u") === current.url));
+    }
+  }
+  function markFail(ch, on) {
+    var c = cardOf(ch.url);
+    if (!c) return;
+    c.classList.toggle("fail", !!on);
+    var tag = c.querySelector(".tag");
+    if (on) {
+      if (!tag) { tag = document.createElement("span"); tag.className = "tag"; c.appendChild(tag); }
+      tag.className = "tag";
+      tag.textContent = "ન ચાલે";
+    } else {
+      c.classList.remove("dead");
+      if (tag) {
+        var dc = c.getAttribute("data-cat");
+        if (dc) { tag.className = "tag cat"; tag.textContent = dc; }
+        else if (!blocked(ch.url)) tag.parentNode.removeChild(tag);
+      }
+    }
+  }
+
+  /* ==================== પ્લેયર ==================== */
+  var current = null, hlsInst = null, hlsLoading = false, hlsWaiters = [],
+      wd = null, playTok = 0, failTok = -1, stopping = false;
+
+  function loadHls(cb) {
+    if (window.Hls) { cb(null); return; }
+    hlsWaiters.push(cb);
+    if (hlsLoading) return;
+    hlsLoading = true;
+    var i = 0;
+    function done(err) {
+      hlsLoading = false;
+      var w = hlsWaiters; hlsWaiters = [];
+      for (var k = 0; k < w.length; k++) { try { w[k](err); } catch (e) {} }
+    }
+    function next() {
+      if (window.Hls) { done(null); return; }
+      if (i >= HLS_SRC.length) { done(new Error("hls")); return; }
+      var s = document.createElement("script");
+      s.src = HLS_SRC[i++]; s.async = true;
+      s.onload = function () { window.Hls ? done(null) : next(); };
+      s.onerror = next;
+      document.head.appendChild(s);
+    }
+    next();
+  }
+
+  function stopMedia() {
+    stopping = true;
+    if (wd) { clearTimeout(wd); wd = null; }
+    if (hlsInst) { try { hlsInst.destroy(); } catch (e) {} hlsInst = null; }
+    [videoEl, audioEl].forEach(function (el) {
+      try { el.pause(); } catch (e) {}
+      el.removeAttribute("src");
+      try { el.load(); } catch (e) {}
+    });
+    videoEl.hidden = true;
+    artEl.classList.remove("on");
+    stopping = false;
+  }
+
+  function armWatchdog(el) {
+    if (wd) clearTimeout(wd);
+    wd = setTimeout(function () {
+      wd = null;
+      if (!current || stopping) return;
+      if (el.paused || el.readyState < 2) fail("timeout");
+    }, 16000);
+  }
+
+  function safePlay(el) {
+    var p;
+    try { p = el.play(); } catch (e) { return fail("media"); }
+    if (p && p.catch) {
+      p.catch(function (e) {
+        if (!e || e.name === "AbortError") return;
+        fail(e.name === "NotAllowedError" ? "gesture" : "media");
+      });
+    }
+  }
+
+  function thumbInto(box, ch, letter) {
+    box.textContent = "";
+    if (ch.logo) {
+      var im = document.createElement("img");
+      im.alt = ""; im.src = ch.logo;
+      im.onerror = function () {
+        if (im.parentNode) im.parentNode.removeChild(im);
+        var sp = document.createElement("span");
+        sp.textContent = letter;
+        box.appendChild(sp);
+      };
+      box.appendChild(im);
+    } else {
+      var sp2 = document.createElement("span");
+      sp2.textContent = letter;
+      box.appendChild(sp2);
+    }
+  }
+
+  function setNowBar(ch) {
+    npName.textContent = ch.display;
+    var g = ch.glabel && ch.glabel !== ch.pl.label ? " · " + ch.glabel : "";
+    npSub.textContent = ch.pl.label + g;
+    thumbInto(npTh, ch, (ch.display.charAt(0) || "?").toUpperCase());
+  }
+
+  function fail(reason) {
+    if (failTok === playTok) return;
+    failTok = playTok;
+    stopMedia();
+    if (current) markFail(current, true);
+    ovlMsg.textContent = MSG[reason] || MSG.network;
+    ovl.hidden = false;
+  }
+
+  function play(ch) {
+    if (!ch) return;
+    playTok++; failTok = -1;
+    stopMedia();
+    current = ch;
+    ovl.hidden = true;
+    pTitle.textContent = ch.display;
+    pSub.textContent = ch.pl.label;
+    setNowBar(ch);
+    markActive();
+    setFavState();
+
+    if (blocked(ch.url)) { fail("insecure"); return; }
+
+    var isRadio = ch.pl.type === "radio";
+    videoEl.hidden = isRadio;
+    artEl.classList.toggle("on", isRadio);
+    if (isRadio) {
+      artName.textContent = ch.display;
+      thumbInto(artPic, ch, "♪");
+    }
+
+    var el = isRadio ? audioEl : videoEl;
+    el.__tok = playTok;
+    armWatchdog(el);
+
+    if (/\.m3u8/i.test(ch.url)) {
+      loadHls(function (err) {
+        if (!current || current !== ch) return;
+        var H = window.Hls;
+        if (!err && H && H.isSupported()) {
+          var h = new H({ enableWorker: true, lowLatencyMode: false, backBufferLength: 30 });
+          hlsInst = h;
+          h.on(H.Events.ERROR, function (_, d) {
+            if (!d || !d.fatal) return;
+            fail(d.type === H.ErrorTypes.NETWORK_ERROR ? "network" : "media");
+          });
+          h.on(H.Events.MANIFEST_PARSED, function () { if (current === ch) safePlay(el); });
+          h.loadSource(ch.url);
+          h.attachMedia(el);
+          return;
+        }
+        if (el.canPlayType && el.canPlayType("application/vnd.apple.mpegurl")) {
+          el.src = ch.url; safePlay(el); return;
+        }
+        fail(err ? "library" : "unsupported");
+      });
+    } else {
+      el.src = ch.url;
+      safePlay(el);
+    }
+  }
+
+  function stopAll() {
+    playTok++; failTok = -1;
+    stopMedia();
+    current = null;
+    ovl.hidden = true;
+    markActive();
+    setFavState();
+  }
+
+  function wireMedia(el) {
+    el.addEventListener("playing", function () {
+      if (wd) { clearTimeout(wd); wd = null; }
+      if (el.__tok === playTok && current) markFail(current, false);
+    });
+    el.addEventListener("waiting", function () {
+      if (current && !wd) armWatchdog(el);
+    });
+    el.addEventListener("error", function () {
+      if (stopping || !current) return;
+      if (el.__tok !== playTok) return;
+      if (!el.getAttribute("src") && !hlsInst) return;
+      fail(/\.m3u8/i.test(current.url) ? "network" : "media");
+    });
+  }
+  wireMedia(videoEl);
+  wireMedia(audioEl);
+
+  /* ==================== સ્ક્રીન બદલો ==================== */
+  var stack = [{ s: "home" }], suppress = false, gridStale = false;
+
+  function apply(st) {
+    state.screen = st.s;
+    scHome.classList.toggle("on", st.s === "home");
+    scGrid.classList.toggle("on", st.s === "grid");
+    scPlay.classList.toggle("on", st.s === "play");
+    scFav.classList.toggle("on", st.s === "fav");
+    scAdd.classList.toggle("on", st.s === "add");
+    if (st.s !== "play") stopAll();
+    if (st.s === "home") state.tab = null;
+    if (st.s === "fav") renderFav();
+    if (st.s === "grid" && gridStale) { gridStale = false; renderedTab = null; renderGrid(st.tab); }
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  function go(st) {
+    stack.push(st);
+    try { history.pushState({ d: stack.length }, ""); } catch (e) {}
+    if (st.s === "grid") { state.tab = st.tab; renderGrid(st.tab); }
+    if (st.s === "play") { state.tab = st.tab; }
+    if (st.s === "fav") { state.tab = "fav"; renderFav(); }
+    if (st.s === "add") { state.tab = "add"; renderMine(); }
+    apply(st);
+    if (st.s === "play" && st.ch) play(st.ch);
+  }
+
+  function back() {
+    if (stack.length < 2) return;
+    stack.pop();
+    suppress = true;
+    try { history.back(); } catch (e) { suppress = false; }
+    apply(stack[stack.length - 1]);
+  }
+
+  window.addEventListener("popstate", function () {
+    if (suppress) { suppress = false; return; }
+    if (stack.length > 1) { stack.pop(); apply(stack[stack.length - 1]); }
+  });
+
+  /* ==================== ક્લિક ==================== */
+  scHome.addEventListener("click", function (e) {
+    var t = e.target;
+    while (t && t !== scHome) {
+      if (t.classList && t.classList.contains("tile")) {
+        var dg = t.getAttribute("data-go");
+        if (dg) go({ s: dg });
+        else go({ s: "grid", tab: t.getAttribute("data-tab") });
+        return;
+      }
+      t = t.parentNode;
+    }
+  });
+
+  gList.addEventListener("click", function (e) {
+    var t = e.target;
+    while (t && t !== gList) {
+      if (t.classList && t.classList.contains("ch")) {
+        var ch = findCh(t.getAttribute("data-u"));
+        if (ch) go({ s: "play", tab: state.tab, ch: ch });
+        return;
+      }
+      t = t.parentNode;
+    }
+  });
+
+  $("gBack").addEventListener("click", back);
+  $("pBack").addEventListener("click", back);
+  ovlBack.addEventListener("click", back);
+  ovlRetry.addEventListener("click", function () { if (current) play(current); });
+
+  /* ==================== ફેવરિટ + સ્ટેશન ઉમેરો ==================== */
+  favBtn.addEventListener("click", function () {
+    if (!current) return;
+    var added = toggleFav(current);
+    flashHint(added ? "ફેવરિટમાં ઉમેરાયું" : "ફેવરિટમાંથી કાઢ્યું");
+  });
+
+  fList.addEventListener("click", function (e) {
+    var t = e.target;
+    while (t && t !== fList) {
+      if (t.classList && t.classList.contains("ch")) {
+        var ch = findCh(t.getAttribute("data-u"));
+        if (ch) go({ s: "play", tab: "fav", ch: ch });
+        return;
+      }
+      t = t.parentNode;
+    }
+  });
+  fList.addEventListener("error", function (e) {
+    var t = e.target;
+    if (t && t.tagName === "IMG" && t.parentNode) t.parentNode.removeChild(t);
+  }, true);
+
+  $("fBack").addEventListener("click", back);
+  $("aBack").addEventListener("click", back);
+
+  $("fCopy").addEventListener("click", function () {
+    if (favs.length) copyWith(favM3U(), $("fCpMsg"), $("fCpTa"));
+  });
+  $("aCopy").addEventListener("click", function () {
+    if (mine.length) copyWith(mineM3U(), $("aCpMsg"), $("aCpTa"));
+  });
+
+  $("aSave").addEventListener("click", addStation);
+  $("aName").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); $("aUrl").focus(); } });
+  $("aUrl").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); addStation(); } });
+
+  aList.addEventListener("click", function (e) {
+    var t = e.target;
+    while (t && t !== aList) {
+      if (t.classList && t.classList.contains("del")) {
+        var u = t.getAttribute("data-del");
+        if (!t.classList.contains("arm")) {
+          t.classList.add("arm");
+          t.textContent = "કાઢો?";
+          setTimeout(function () {
+            if (t.classList && t.classList.contains("arm")) {
+              t.classList.remove("arm");
+              t.textContent = "✕";
+            }
+          }, 3500);
+          return;
+        }
+        for (var i = 0; i < mine.length; i++) if (mine[i].u === u) { mine.splice(i, 1); break; }
+        lsSet(LS_MINE, mine);
+        renderMine();
+        gridStale = true;
+        return;
+      }
+      t = t.parentNode;
+    }
+  });
+
+  /* ==================== શરૂ કરો ==================== */
+  loadStore();
+  paintFavCount();
+  renderMine();
+  for (var p = 0; p < PLS.length; p++) load(PLS[p]);
+  setTimeout(function () { loadHls(function () {}); }, 1200);
+})();
+</script>
+</body>
+</html>
