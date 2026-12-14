@@ -1,43 +1,43 @@
 #EXTM3U
 
-#EXTINF:-1,AIR Bhuj
+#EXTINF:-1 tvg-logo="https://dt89je83l7epy.cloudfront.net/images/bhuj.jpg" tvg-name="AIR Bhuj",AIR Bhuj
 https://radio.wavespb.com/live/39f1810f00b8172a/39f1810f00b8172a.m3u8
 
-#EXTINF:-1,જૂનાગઢ જીનવાણી 
+#EXTINF:-1 tvg-logo="https://janvani.jau.in/images/janvani.png" tvg-name="જૂનાગઢ જીનવાણી ",જૂનાગઢ જીનવાણી 
 https://stream.dbhatt.org/radio/8020/junagadh_janvani.mp3
 
-#EXTINF:-1,રાજકોટ
+#EXTINF:-1 tvg-logo="https://dt89je83l7epy.cloudfront.net/images/airrajkot.jpg" tvg-name="રાજકોટ",રાજકોટ
 https://radio.wavespb.com/live/0387680fa6c6da33/0387680fa6c6da33.m3u8
 
-#EXTINF:-1,AIR Delhi FM Gold
+#EXTINF:-1 tvg-logo="https://dt89je83l7epy.cloudfront.net/images/fm-gold.jpg" tvg-name="AIR Delhi FM Gold",AIR Delhi FM Gold
 https://d3r9rhourdc02u.cloudfront.net/assets/radio/airdelhi03/air003_Auto.m3u8
 
-#EXTINF:-1,AIR Vividh Bharathi
+#EXTINF:-1 tvg-logo="https://dt89je83l7epy.cloudfront.net/images/vividh-bharati.jpg" tvg-name="AIR Vividh Bharathi",AIR Vividh Bharathi
 https://radio.wavespb.com/live/146ed6ec6dea5a24/146ed6ec6dea5a24.m3u8
 
-#EXTINF:-1,Bollywood 
+#EXTINF:-1 tvg-logo="https://www.getmeradio.com/stations/hindihits-channel-01-2258/logos/512x512.png" tvg-name="Bollywood ",Bollywood 
 https://cast2.asurahosting.com/proxy/hindi/stream
 
-#EXTINF:-1,Bollywood 2000's Radio
+#EXTINF:-1 tvg-logo="https://megaradio-station-logos.s3.eu-north-1.amazonaws.com/station-logos/bollywood-2000-s_11aae351-ade8ff1c-3ddb-48e1-9b06-6805a7a38d7d/bollywood-2000-s-logo-256.webp" tvg-name="Bollywood 2000's Radio",Bollywood 2000's Radio
 https://2.mystreaming.net:443/uber/bollywood2000s/icecast.audio
 
-#EXTINF:-1,Goldy Sarvaani
+#EXTINF:-1 tvg-logo="https://proxy.zeno.fm/content/stations/agxzfnplbm8tc3RhdHNyMgsSCkF1dGhDbGllbnQYgIDQ16Ll_QkMCxIOU3RhdGlvblByb2ZpbGUYgIDQj-qprwoMogEEemVubw/image/?u=1666627649000" tvg-name="Goldy Sarvaani",Goldy Sarvaani
 https://stream.zeno.fm/c5bt9h37bm8uv
 
-#EXTINF:-1,Kishore Kumar Hits
+#EXTINF:-1 tvg-logo="https://proxy.zeno.fm/content/stations/agxzfnplbm8tc3RhdHNyMgsSCkF1dGhDbGllbnQYgIDA9NX-3QgMCxIOU3RhdGlvblByb2ZpbGUYgIDQpdmAtwgMogEEemVubw/image/?u=1767956154000" tvg-name="Kishore Kumar Hits",Kishore Kumar Hits
 https://stream.zeno.fm/0ghtfp8ztm0uv
 
-#EXTINF:-1,LOCA FM Trance
+#EXTINF:-1 tvg-logo="https://www.locafm.com/assets/img/favicon/android-icon-192x192.png" tvg-name="LOCA FM Trance",LOCA FM Trance
 https://s2.we4stream.com/listen/loca_trance/live
 
-#EXTINF:-1,Mohammed Rafi
+#EXTINF:-1 tvg-logo="https://proxy.zeno.fm/content/stations/agxzfnplbm8tc3RhdHNyMgsSCkF1dGhDbGllbnQYgICgsq7HrQsMCxIOU3RhdGlvblByb2ZpbGUYgIDgr-7ojAsMogEEemVubw/image/?u=1660951976000" tvg-name="Mohammed Rafi",Mohammed Rafi
 https://stream.zeno.fm/6yqvumgfxtzuv
 
-#EXTINF:-1,Palanpur 90.4
+#EXTINF:-1 tvg-logo="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e6/14/ba/e614bad4-f497-9395-4f38-abbd642669f4/AppIcon-1x_U007emarketing-0-11-0-0-85-220-0.png/512x512bb.jpg" tvg-name="Palanpur 90.4",Palanpur 90.4
 https://d1kddbxhain4yt.cloudfront.net/bkdmradio.m3u8
 
-#EXTINF:-1,Radio Mirchi Hindi
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/en/a/a7/Radiomirchi.jpg" tvg-name="Radio Mirchi Hindi",Radio Mirchi Hindi
 https://eu8.fastcast4u.com/proxy/clyedupq/stream
 
-#EXTINF:-1,Rangilo Gujarat
+#EXTINF:-1 tvg-logo="https://cdn.onlineradiobox.com/img/fblogo/1/22041.v3.png" tvg-name="Rangilo Gujarat",Rangilo Gujarat
 https://s9.voscast.com:7403/stream
